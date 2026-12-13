@@ -1,0 +1,27 @@
+# Meu Painel — versão PWA
+
+Este pacote transforma o arquivo HTML enviado em um Progressive Web App instalável.
+
+## Conteúdo
+- `index.html`: painel original, com metadados PWA e registro do service worker.
+- `manifest.json`: nome, ícones e comportamento de instalação.
+- `service-worker.js`: cache dos arquivos principais para permitir reabertura offline depois do primeiro acesso.
+- `icons/`: ícones 192×192 e 512×512.
+
+## Como publicar
+O PWA precisa ser servido por HTTPS (ou em `localhost` durante testes). Não funciona corretamente abrindo o `index.html` diretamente pelo gerenciador de arquivos.
+
+Uma forma simples:
+1. Crie uma conta/entre no GitHub e crie um repositório.
+2. Envie todos os arquivos e pastas deste pacote para a raiz do repositório.
+3. Em **Settings → Pages**, habilite a publicação a partir da branch principal e da pasta raiz.
+4. Aguarde a URL HTTPS do GitHub Pages.
+5. Abra essa URL no Chrome do Android e escolha **Instalar aplicativo** ou **Adicionar à tela inicial**.
+
+Também pode publicar a pasta em outro serviço de hospedagem estática com HTTPS.
+
+## Observações importantes
+- O painel grava seus dados usando `localStorage` do navegador. Os dados ficam neste dispositivo/navegador e não são sincronizados automaticamente entre aparelhos.
+- O cache offline guarda os arquivos do aplicativo após o primeiro carregamento. Recursos externos, como a fonte Manrope do Google Fonts, podem não carregar sem internet; o painel usa fontes alternativas do sistema.
+- O ícone gerado é provisório e pode ser substituído por uma identidade visual própria.
+- Faça backup dos dados importantes antes de limpar os dados do navegador ou desinstalar o aplicativo.
